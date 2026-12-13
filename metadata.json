@@ -1,0 +1,6 @@
+{
+  "name": "LedgerLens",
+  "description": "AI-powered invoice and receipt extractor with customizable templates, semantic field matching, confidence scoring, and spreadsheet review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

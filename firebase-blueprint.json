@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata isolated per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "ExtractionTemplate": {
+      "title": "ExtractionTemplate",
+      "description": "User-defined extraction template for either invoices or receipts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["invoice", "receipt"]
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "array",
+          "description": "Ordered list of extraction fields (1 to 30 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "name", "docType", "instructions", "isActive", "fields", "createdAt", "updatedAt"]
+    },
+    "QuickAddField": {
+      "title": "QuickAddField",
+      "description": "Reusable quick-add extraction field preset managed by the user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "enum": ["both", "invoice", "receipt"]
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "label", "description", "category", "isDefault", "createdAt"]
+    },
+    "ScannedDocument": {
+      "title": "ScannedDocument",
+      "description": "Extracted invoice or receipt record linked to a template, with confidence scores and review status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["invoice", "receipt"]
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "templateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileSizeBytes": {
+          "type": "number"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "fieldOrder": {
+          "type": "array",
+          "description": "Ordered column labels matching the template at extraction time."
+        },
+        "extractedValues": {
+          "type": "object",
+          "description": "Map of field label to extracted string value."
+        },
+        "fieldMeta": {
+          "type": "object",
+          "description": "Map of field label to confidence, uncertain boolean, and reason."
+        },
+        "overallConfidence": {
+          "type": "number"
+        },
+        "hasIssues": {
+          "type": "boolean"
+        },
+        "issueCount": {
+          "type": "integer"
+        },
+        "issueSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["needs_review", "verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "docType",
+        "templateId",
+        "templateName",
+        "fileName",
+        "mimeType",
+        "fileSizeBytes",
+        "chunkCount",
+        "fieldOrder",
+        "extractedValues",
+        "fieldMeta",
+        "overallConfidence",
+        "hasIssues",
+        "issueCount",
+        "issueSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DocumentFileChunk": {
+      "title": "DocumentFileChunk",
+      "description": "Chunked base64 data URL storage for the original uploaded invoice or receipt.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "docId", "chunkIndex", "data", "createdAt"]
+    },
+    "GoogleSheetsIntegration": {
+      "title": "GoogleSheetsIntegration",
+      "description": "Linked Google Spreadsheet configuration and auto-sync preference for a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "spreadsheetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "spreadsheetTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "autoSync": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "spreadsheetId",
+        "spreadsheetTitle",
+        "spreadsheetUrl",
+        "autoSync",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document owned by userId."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/ExtractionTemplate" },
+      "description": "Extraction templates owned by userId."
+    },
+    "/users/{userId}/quickAds/{quickAdId}": {
+      "schema": { "$ref": "#/entities/QuickAddField" },
+      "description": "Quick-add preset fields owned by userId."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/ScannedDocument" },
+      "description": "Scanned invoices and receipts owned by userId."
+    },
+    "/users/{userId}/documents/{docId}/fileChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/DocumentFileChunk" },
+      "description": "Original uploaded document data chunks for side-by-side preview."
+    },
+    "/users/{userId}/integrations/{integrationId}": {
+      "schema": { "$ref": "#/entities/GoogleSheetsIntegration" },
+      "description": "User integration settings such as linked Google Sheets workbook."
+    }
+  }
+}

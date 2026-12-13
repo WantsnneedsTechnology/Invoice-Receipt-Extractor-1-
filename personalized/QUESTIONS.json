@@ -1,0 +1,47 @@
+{
+  "appName": "LedgerLens",
+  "purpose": "AI-powered Invoice & Receipt Extractor with templates, Gemini OCR, confidence review, and spreadsheet/CRM sync",
+  "creatorWalkthroughVideo": "https://youtu.be/n2myNTs2dxQ?si=1X6zBSKWfPWUjCRW",
+  "discoveryQuestions": [
+    {
+      "id": "spreadsheet_tool",
+      "category": "Spreadsheet Destination",
+      "question": "Which spreadsheet tool do you use to store extracted invoices and receipts?",
+      "options": [
+        "Google Sheets (already built in)",
+        "Microsoft Excel (OneDrive / SharePoint or .xlsx workbooks)",
+        "Both Google Sheets and Excel",
+        "In-app spreadsheet and CSV export only"
+      ],
+      "agentAction": "If the user chooses Microsoft Excel instead of Google Sheets, replace or adapt googleSheetsService.ts and GoogleSheetsModal.tsx to support Microsoft Excel / .xlsx instead of Google Sheets."
+    },
+    {
+      "id": "crm_connect",
+      "category": "CRM & Accounting Integration",
+      "question": "Do you want to connect your CRM or accounting software? What CRM or accounting tool do you use?",
+      "options": [
+        "HubSpot",
+        "Salesforce",
+        "Pipedrive / Zoho CRM",
+        "QuickBooks / Xero",
+        "No CRM needed right now"
+      ],
+      "followUpIfYes": "Ask which CRM objects (Contacts, Companies, Deals, Vendors, Invoices, Expenses) should sync automatically after each scan."
+    },
+    {
+      "id": "document_rules",
+      "category": "Extraction & Templates",
+      "question": "Do you process invoices, receipts, or both—and are there specific custom fields, currencies, or tax calculation rules to pre-build?"
+    },
+    {
+      "id": "workflows_alerts",
+      "category": "Workflows & Alerts",
+      "question": "Would you like duplicate invoice detection, approval workflows, multi-user team roles, or Slack/email alerts when confidence is low?"
+    },
+    {
+      "id": "branding_features",
+      "category": "Branding & New Features",
+      "question": "Would you like to rename or rebrand the app, change colors, or add any brand-new features?"
+    }
+  ]
+}
