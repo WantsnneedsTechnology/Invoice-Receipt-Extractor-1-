@@ -1,8 +1,33 @@
 {
   "appName": "LedgerLens",
-  "purpose": "AI-powered Invoice & Receipt Extractor with templates, Gemini OCR, confidence review, and spreadsheet/CRM sync",
+  "purpose": "AI-powered Invoice & Receipt Extractor with templates, configurable Gemini OCR, flexible database backend, confidence review, and spreadsheet/CRM sync",
   "creatorWalkthroughVideo": "https://youtu.be/n2myNTs2dxQ?si=1X6zBSKWfPWUjCRW",
   "discoveryQuestions": [
+    {
+      "id": "database_backend",
+      "category": "Database & Auth Backend",
+      "question": "Which database and authentication backend would you like to use? (You do not have to keep Firebase.)",
+      "options": [
+        "Firebase (Firestore + Auth — already wired)",
+        "Convex (reactive TypeScript backend & database)",
+        "Supabase (PostgreSQL + Auth)",
+        "PostgreSQL / Cloud SQL / Neon (Prisma or Drizzle)",
+        "MongoDB / Other database or local-only"
+      ],
+      "agentAction": "Agents are free to replace Firebase! If the user selects Convex, Supabase, PostgreSQL, or another backend, migrate src/firebase.ts, src/services/firestoreService.ts, AuthGate.tsx, and server.ts auth verification to that database."
+    },
+    {
+      "id": "ocr_model",
+      "category": "OCR Model Selection",
+      "question": "Which Gemini OCR model would you like to use for extracting invoices and receipts?",
+      "options": [
+        "Gemini 4 Hydrogen (gemini-4-hydrogen, fast default)",
+        "Gemini 3.5 Flash (gemini-3.5-flash / gemini-3.5-flash-lite)",
+        "Gemini 4 Neon (gemini-4-neon, Pro accuracy)",
+        "Let users switch OCR models or use another model"
+      ],
+      "agentAction": "Set GEMINI_OCR_MODEL in environment variables or update server.ts model configuration to the user's chosen OCR model."
+    },
     {
       "id": "spreadsheet_tool",
       "category": "Spreadsheet Destination",

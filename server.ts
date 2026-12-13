@@ -290,10 +290,11 @@ Notes: ${templateInstructions || "Standard extraction."}
 Fields:
 ${fieldListText}`;
 
+      const ocrModel = (process.env.GEMINI_OCR_MODEL || "gemini-4-hydrogen").trim();
       const ai = getGeminiClient();
       const result = await callGeminiWithRetry(async () => {
         const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
+          model: ocrModel,
           contents: {
             parts: [
               {
@@ -307,7 +308,9 @@ ${fieldListText}`;
           },
           config: {
             systemInstruction,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            ...(ocrModel.startsWith("gemini-4")
+              ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+              : {}),
             responseMimeType: "application/json",
             responseSchema: {
               type: Type.OBJECT,

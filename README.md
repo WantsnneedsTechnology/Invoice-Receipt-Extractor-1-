@@ -1,9 +1,9 @@
 # LedgerLens — AI Invoice & Receipt Extractor
 
-LedgerLens is a full-stack invoice and receipt extraction workspace powered by **Gemini OCR**, **Firebase Authentication & Firestore**, and **Google Sheets sync** (easily customizable for **Microsoft Excel**, **QuickBooks**, **Salesforce**, **HubSpot**, or any CRM).
+LedgerLens is a full-stack invoice and receipt extraction workspace powered by **Gemini OCR** (`gemini-4-hydrogen` by default, or configurable models like **Gemini 3.5 Flash**), flexible database support (**Firebase** out of the box, or customizable to **Convex**, **Supabase**, **PostgreSQL**, etc.), and **Google Sheets sync** (easily customizable for **Microsoft Excel**, **QuickBooks**, **Salesforce**, **HubSpot**, or any CRM).
 
 > **For AI Agents (Google AI Studio, Gemini, Claude, Cursor):**
-> When someone imports or clones this GitHub repository, **read [`/personalized/AGENT_INSTRUCTIONS.md`](./personalized/AGENT_INSTRUCTIONS.md) first** before editing code. It summarizes everything the app already does and instructs you to ask the user which spreadsheet tool (**Google Sheets vs. Microsoft Excel**), **CRM** (HubSpot, Salesforce, Pipedrive, QuickBooks, etc.), and **custom features** they want.
+> When someone imports or clones this GitHub repository, **read [`/personalized/AGENT_INSTRUCTIONS.md`](./personalized/AGENT_INSTRUCTIONS.md) first** before editing code. It summarizes everything the app already does and instructs you to ask the user which **database** (**Firebase, Convex, Supabase, PostgreSQL, etc.**), **OCR model** (**Gemini 4 Hydrogen, Gemini 3.5 Flash, etc.**), **spreadsheet tool** (**Google Sheets vs. Microsoft Excel**), **CRM**, and **custom features** they want.
 
 ---
 
@@ -33,16 +33,6 @@ I created a full YouTube video showing how this app was built from scratch and h
 ## Core Features
 - **Strict Invoice & Receipt Separation**: Separate tabs for Invoices and Receipts across Templates, Spreadsheets, and Confidence Review.
 - **Custom Extraction Templates**: Create named templates, click quick-add field buttons, or add custom fields with one active template toggle at a time.
-- **Fast Gemini OCR**: Uses `gemini-4-hydrogen` (`ThinkingLevel.LOW`) with automatic semantic synonym matching, percentage discount calculation, and separate fee columns (`Transportation Fee`, `Service Fee`, etc.).
+- **Fast, Configurable Gemini OCR**: Defaults to `gemini-4-hydrogen` (`ThinkingLevel.LOW`) and supports switching to other models such as **Gemini 3.5 Flash** (`gemini-3.5-flash` / `gemini-3.5-flash-lite`) or `gemini-4-neon` via `GEMINI_OCR_MODEL`, with automatic semantic synonym matching, percentage discount calculation, and separate fee columns (`Transportation Fee`, `Service Fee`, etc.).
 - **Confidence Scoring & Side-by-Side Inspector**: Highlights uncertain fields in yellow with plain-English reasons; click the **View** (eye) button on any row to inspect the original image or PDF next to editable fields.
 - **Google Sheets Sync (Customizable to Excel / CRM)**: Connect Google Sheets, create or link a spreadsheet, and auto-send each scanned invoice or receipt into separate template tabs.
-
-## Safe Public Setup (No Keys Committed)
-Real secrets and personal Firebase project configs are excluded via `.gitignore`.
-1. Copy `.env.example` to `.env` (or configure `GEMINI_API_KEY` in AI Studio **Settings > Secrets**).
-2. Provision your own Firebase project (creating your own `firebase-applet-config.json`, or use `firebase-applet-config.example.json` / `VITE_FIREBASE_*` variables) and deploy `firestore.rules`.
-3. Install dependencies and run:
-   ```bash
-   npm install
-   npm run dev
-   ```
